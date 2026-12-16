@@ -1,0 +1,15 @@
+url: https://k3fayat.github.io
+baseurl: /soc-tier-one-corse
+
+title: کتاب آموزشی SOC Tier 1
+description: ساختار و مسیر مطالعه کتاب آموزشی SOC Tier 1
+lang: fa
+rtl: true
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+plugins: []
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
