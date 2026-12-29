@@ -58,7 +58,7 @@
 
 <script>
   document.querySelectorAll(".content pre").forEach((pre) => {
-    if (pre.closest(".mermaid-diagram") || pre.dataset.codeControls === "ready") return;
+    if (pre.closest(".mermaid-diagram") || pre.querySelector("code.language-mermaid, code.lang-mermaid") || pre.dataset.codeControls === "ready") return;
     pre.dataset.codeControls = "ready";
 
     const wrapper = document.createElement("div");
