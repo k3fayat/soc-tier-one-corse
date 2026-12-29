@@ -41,31 +41,19 @@ permalink: /chapters/04-soc-analyst-workflow-queue-sla/
 
 چرخه زیر یک مدل مرجع است. نام دقیق وضعیت‌ها در سامانه‌های Ticketing یا SOAR ممکن است متفاوت باشد؛ سازمان باید معادل‌های خود را تعریف کند.
 
-    NEW
-      |
-      v
-    ACKNOWLEDGED
-      |
-      v
-    TRIAGE
-      |
-      +--------------------+
-      |                    |
-      v                    v
-    IN_PROGRESS         WAITING
-      |                    |
-      |                    v
-      |                 FOLLOW_UP
-      |                    |
-      +---------<----------+
-      |
-      +--------------------+
-      |                    |
-      v                    v
-    ESCALATED            RESOLVED
-      |                    |
-      v                    v
-    HANDOFF              CLOSED
+```mermaid
+flowchart TD
+    A["NEW"] --> B["ACKNOWLEDGED"]
+    B --> C["TRIAGE"]
+    C --> D["IN_PROGRESS"]
+    C --> E["WAITING"]
+    E --> F["FOLLOW_UP"]
+    F --> D
+    D --> G["ESCALATED"]
+    D --> H["RESOLVED"]
+    G --> I["HANDOFF"]
+    H --> J["CLOSED"]
+```
 
 این نمودار وضعیت‌های معمول را نشان می‌دهد، نه یک توالی اجباری برای تمام پرونده‌ها. برای مثال، هشدار فوری ممکن است پس از پذیرش مستقیماً به مسیر اضطراری ارجاع شود. بعضی سازمان‌ها وضعیت‌های Duplicate، Suppressed، Reopened یا Pending Approval را نیز دارند.
 
