@@ -63,19 +63,15 @@ https://ubuntu.com/server/docs/installation/
 
 ### ۲.۲ معماری نهایی این مرحله
 
-    Host Operating System
-           |
-       VirtualBox
-           |
-       Host-only LAN
-       (فصل دوم)
-           |
-       +---+----------------+
-       |                    |
-    SOC-LAB-WIN01       SOC-LAB-LNX01
-    Windows 11          Ubuntu Server
-       |                    |
-    Event Logs           journal / auth logs
+```mermaid
+flowchart TD
+    A["Host Operating System"] --> B["VirtualBox"]
+    B --> C["Host-only LAN<br/>(فصل دوم)"]
+    C --> D["SOC-LAB-WIN01<br/>Windows 11"]
+    C --> E["SOC-LAB-LNX01<br/>Ubuntu Server"]
+    D --> F["Event Logs"]
+    E --> G["journal / auth logs"]
+```
 
 در این فصل هیچ سامانه مرکزی جمع‌آوری لاگ نصب نمی‌شود. مشاهده رویدادها محلی است و انتقال آن‌ها به SIEM در فصل‌های بعد انجام خواهد شد.
 
