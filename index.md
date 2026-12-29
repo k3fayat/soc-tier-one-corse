@@ -21,6 +21,7 @@ permalink: /
 - [فصل ۳: توسعه آزمایشگاه — استقرار میزبان‌های Windows و Linux](./chapters/03-lab-windows-linux-hosts/)
 - [فصل ۴: گردش‌کار تحلیل‌گر، مدیریت صف هشدار، SLA و مستندسازی](./chapters/04-soc-analyst-workflow-queue-sla/)
 - [فصل ۵: رویداد، لاگ، تله‌متری و منابع داده امنیتی](./chapters/05-security-events-logs-telemetry/)
+- [فصل ۶: ثبت رویداد در ویندوز، Sysmon و Windows Event Log](./chapters/06-windows-event-logging-sysmon/)
 
 ## فهرست مطالب
 
@@ -34,7 +35,7 @@ permalink: /
 ### ماژول ۲ — داده‌های امنیتی و مشاهده‌پذیری
 
 5. [رویداد، لاگ، تله‌متری و منابع داده امنیتی](./chapters/05-security-events-logs-telemetry/)
-6. ثبت رویداد در ویندوز، Sysmon و Windows Event Log
+6. [ثبت رویداد در ویندوز، Sysmon و Windows Event Log](./chapters/06-windows-event-logging-sysmon/)
 7. لاگ‌های لینوکس، احراز هویت و فعالیت فرایندها
 8. مبانی تله‌متری شبکه و هم‌بستگی شواهد میزبان و شبکه
 
@@ -94,4 +95,4 @@ permalink: /
 
 ---
 
-**وضعیت انتشار:** پیشگفتار و فصل‌های اول تا پنجم منتشر شده‌اند؛ سایر فصل‌ها در برنامه تدوین قرار دارند.
+**وضعیت انتشار:** پیشگفتار و فصل‌های اول تا ششم منتشر شده‌اند؛ سایر فصل‌ها در برنامه تدوین قرار دارند.
