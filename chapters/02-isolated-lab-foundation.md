@@ -51,21 +51,15 @@ permalink: /chapters/02-isolated-lab-foundation/
 
 نمای منطقی شبکه اولیه:
 
-    شبکه فیزیکی / اینترنت
-              |
-           [Host OS]
-              |
-     [Host-only Interface]
-         192.168.56.1
-              |
-       [Isolated Lab LAN]
-         192.168.56.0/24
-              |
-       +------+------+
-       |      |      |
-    Linux   Windows  SIEM
-     VM       VM      VM
-    (بعداً)  (بعداً) (بعداً)
+```mermaid
+flowchart TD
+    A["شبکه فیزیکی / اینترنت"] --> B["Host OS"]
+    B --> C["Host-only Interface<br/>192.168.56.1"]
+    C --> D["Isolated Lab LAN<br/>192.168.56.0/24"]
+    D --> E["Linux VM<br/>(بعداً)"]
+    D --> F["Windows VM<br/>(بعداً)"]
+    D --> G["SIEM VM<br/>(بعداً)"]
+```
 
 این شکل نمای نهایی موردنظر است؛ در پایان همین فصل هنوز ماشین‌های مهمان ایجاد نشده‌اند.
 
