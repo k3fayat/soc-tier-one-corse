@@ -30,3 +30,54 @@
   .content .mermaid-diagram { padding: 12px; }
   .content .mermaid-diagram svg { max-width: none; }
 }
+
+
+/* Code block controls */
+.content .code-block {
+  direction: ltr;
+  max-width: 100%;
+  margin: 22px 0;
+}
+.content .code-block pre {
+  margin: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.content .code-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  background: #111c26;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+.content .code-action {
+  appearance: none;
+  border: 1px solid #344653;
+  border-radius: 6px;
+  background: #172630;
+  color: #c9d8df;
+  padding: 4px 11px;
+  font: 500 11px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+  cursor: pointer;
+}
+.content .code-action:hover,
+.content .code-action:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  outline: none;
+}
+.content .code-block pre.code-wrapped,
+.content .code-block pre.code-wrapped code {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.content .code-block pre.code-wrapped {
+  overflow-x: hidden;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
