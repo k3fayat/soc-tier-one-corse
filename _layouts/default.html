@@ -15,4 +15,44 @@
   {% if page.chapter %}<div class="page-nav">{% if page.previous %}<a href="{{ page.previous | relative_url }}">← بخش قبلی</a>{% endif %}{% if page.next %}<a href="{{ page.next | relative_url }}">بخش بعدی →</a>{% endif %}</div>{% endif %}
 </main>
 <footer><span>© K3fayat</span><a href="{{ '/' | relative_url }}">صفحه اصلی کتاب</a></footer>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+  const blocks = document.querySelectorAll(
+    ".content pre code.language-mermaid, .content pre code.lang-mermaid"
+  );
+
+  if (blocks.length) {
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: "dark",
+      themeVariables: {
+        background: "#080e14",
+        primaryColor: "#142a32",
+        primaryTextColor: "#e9f1f5",
+        primaryBorderColor: "#52d6c5",
+        lineColor: "#52d6c5",
+        secondaryColor: "#111c26",
+        tertiaryColor: "#17242e",
+        fontFamily: "Vazirmatn, Tahoma, sans-serif"
+      },
+      flowchart: { htmlLabels: false, curve: "basis" }
+    });
+
+    for (const code of blocks) {
+      const diagram = document.createElement("div");
+      diagram.className = "mermaid-diagram";
+      diagram.textContent = code.textContent;
+      code.closest("pre").replaceWith(diagram);
+    }
+
+    try {
+      await mermaid.run({ querySelector: ".content .mermaid-diagram" });
+    } catch (error) {
+      console.error("Mermaid rendering failed:", error);
+    }
+  }
+</script>
 </body></html>
