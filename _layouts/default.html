@@ -55,4 +55,65 @@
     }
   }
 </script>
+
+<script>
+  document.querySelectorAll(".content pre").forEach((pre) => {
+    if (pre.closest(".mermaid-diagram") || pre.dataset.codeControls === "ready") return;
+    pre.dataset.codeControls = "ready";
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "code-block";
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    const toolbar = document.createElement("div");
+    toolbar.className = "code-toolbar";
+    toolbar.setAttribute("dir", "ltr");
+
+    const copyButton = document.createElement("button");
+    copyButton.type = "button";
+    copyButton.className = "code-action";
+    copyButton.textContent = "Copy";
+    copyButton.setAttribute("aria-label", "Copy code");
+
+    copyButton.addEventListener("click", async () => {
+      const code = pre.querySelector("code");
+      const value = code ? code.innerText : pre.innerText;
+      try {
+        await navigator.clipboard.writeText(value);
+        copyButton.textContent = "Copied";
+      } catch (error) {
+        const area = document.createElement("textarea");
+        area.value = value;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          copyButton.textContent = "Copied";
+        } catch (copyError) {
+          copyButton.textContent = "Copy failed";
+        }
+        area.remove();
+      }
+      window.setTimeout(() => { copyButton.textContent = "Copy"; }, 1600);
+    });
+
+    const wrapButton = document.createElement("button");
+    wrapButton.type = "button";
+    wrapButton.className = "code-action";
+    wrapButton.textContent = "Wrap";
+    wrapButton.setAttribute("aria-label", "Wrap code lines");
+    wrapButton.addEventListener("click", () => {
+      const wrapped = pre.classList.toggle("code-wrapped");
+      wrapButton.textContent = wrapped ? "Unwrap" : "Wrap";
+      wrapButton.setAttribute("aria-label", wrapped ? "Unwrap code lines" : "Wrap code lines");
+    });
+
+    toolbar.append(copyButton, wrapButton);
+    wrapper.insertBefore(toolbar, pre);
+  });
+</script>
+
 </body></html>
